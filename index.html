@@ -1,0 +1,479 @@
+[15.11.2026 8:47] Dovud Akramjonov: <!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MINEDESIGN — Arxitektura va Dizayn Studiyasi</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #f8f9fa;
+            --text-color: #212529;
+            --card-bg: #ffffff;
+            --primary-color: #c5a059;
+            --border-color: #dee2e6;
+            --hero-bg: #1a1a1a;
+            --hero-text: #ffffff;
+        }
+
+        [data-theme="dark"] {
+            --bg-color: #121212;
+            --text-color: #f8f9fa;
+            --card-bg: #1e1e1e;
+            --primary-color: #d4af37;
+            --border-color: #2d2d2d;
+            --hero-bg: #0a0a0a;
+            --hero-text: #ffffff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            transition: background 0.3s, color 0.3s;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 50px;
+            background-color: var(--card-bg);
+            border-bottom: 1px solid var(--border-color);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--primary-color);
+            letter-spacing: 2px;
+        }
+
+        nav a {
+            margin-left: 25px;
+            text-decoration: none;
+            color: var(--text-color);
+            font-weight: 500;
+        }
+
+        nav a:hover {
+            color: var(--primary-color);
+        }
+
+        .theme-btn {
+            background: none;
+            border: 1px solid var(--border-color);
+            color: var(--text-color);
+            padding: 8px 15px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: 600;
+            margin-left: 20px;
+        }
+
+        .hero {
+            background-color: var(--hero-bg);
+            color: var(--hero-text);
+            padding: 100px 50px;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 46px;
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            font-size: 18px;
+            color: #aaa;
+            max-width: 600px;
+            margin: 0 auto 30px auto;
+        }
+
+        .btn {
+            background-color: var(--primary-color);
+            color: #fff;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            width: 100%;
+            text-align: center;
+        }
+
+        .hero .btn {
+            width: auto;
+        }
+
+        .btn:hover {
+            opacity: 0.9;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 60px 20px;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 32px;
+            margin-bottom: 40px;
+            font-weight: 700;
+        }
+
+        /* 1. Filter Gallery */
+        .filter-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            background-color: var(--card-bg);
+            color: var(--text-color);
+            border: 1px solid var(--border-color);
+            padding: 8px 20px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: 500;
+        }
+[15.11.2026 8:47] Dovud Akramjonov: .filter-btn.active, .filter-btn:hover {
+            background-color: var(--primary-color);
+            color: #fff;
+            border-color: var(--primary-color);
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+        }
+
+        .project-card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .project-img {
+            height: 250px;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .project-info {
+            padding: 20px;
+        }
+
+        /* 2. Before / After Slider */
+        .ba-container {
+            position: relative;
+            width: 100%;
+            max-width: 800px;
+            height: 450px;
+            margin: 0 auto;
+            border-radius: 10px;
+            overflow: hidden;
+            user-select: none;
+        }
+
+        .ba-img {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .ba-after {
+            width: 50%;
+            border-right: 3px solid var(--primary-color);
+            z-index: 2;
+        }
+
+        .ba-slider {
+            position: absolute;
+            inset: 0;
+            cursor: ew-resize;
+            opacity: 0;
+            z-index: 3;
+            width: 100%;
+            height: 100%;
+        }
+
+        /* 3 & 5. Calculator & Telegram Order Box */
+        .box-wrapper {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            padding: 40px;
+            border-radius: 15px;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        .form-group select, .form-group input, .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            border: 1px solid var(--border-color);
+            border-radius: 5px;
+            outline: none;
+        }
+
+        .calc-result {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--primary-color);
+            text-align: center;
+            margin: 20px 0;
+        }
+
+        #statusMsg {
+            text-align: center;
+            margin-top: 15px;
+            font-weight: 600;
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px;
+            background-color: var(--card-bg);
+            border-top: 1px solid var(--border-color);
+            margin-top: 60px;
+            color: #777;
+        }
+    </style>
+</head>
+<body data-theme="dark">
+
+    <header>
+        <div class="logo">MINEDESIGN</div>
+        <nav>
+            <a href="#projects">Loyihalar</a>
+            <a href="#comparator">Oldin / Keyin</a>
+            <a href="#calculator">Kalkulyator</a>
+            <a href="#order">Buyurtma</a>
+            <button class="theme-btn" onclick="toggleTheme()">🌓 Rejim</button>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <h1>Kelajak Arxitekturasi Sizning Uyingizda</h1>
+        <p>Zamonaviy, qulay va mukammal loyihalarni hayotga tatbiq etamiz.</p>
+        <a href="#calculator" class="btn">Loyihani Hisoblash</a>
+    </section>
+
+    <!-- 1. Loyihalar Galereyasi -->
+    <div class="container" id="projects">
+        <h2 class="section-title">Bizning Loyihalar</h2>
+[15.11.2026 8:47] Dovud Akramjonov: <div class="filter-buttons">
+            <button class="filter-btn active" onclick="filterProjects('all', this)">Barchasi</button>
+            <button class="filter-btn" onclick="filterProjects('interyer', this)">Interyer</button>
+            <button class="filter-btn" onclick="filterProjects('eksteryer', this)">Eksteryer</button>
+            <button class="filter-btn" onclick="filterProjects('villa', this)">Villa</button>
+        </div>
+        <div class="projects-grid">
+            <div class="project-card" data-category="villa">
+                <div class="project-img" style="background-image: url('https://images.unsplash.com/photo-1600585154340-be6161a56a0c')"></div>
+                <div class="project-info">
+                    <h3>Modern Villa</h3>
+                    <p>Toshkent shahri • 350 kv.m</p>
+                </div>
+            </div>
+            <div class="project-card" data-category="interyer">
+                <div class="project-img" style="background-image: url('https://images.unsplash.com/photo-1618221195710-dd6b41faaea6')"></div>
+                <div class="project-info">
+                    <h3>Minimalist Mehmonxona</h3>
+                    <p>Samarqand • 120 kv.m</p>
+                </div>
+            </div>
+            <div class="project-card" data-category="eksteryer">
+                <div class="project-img" style="background-image: url('https://images.unsplash.com/photo-1600607687939-ce8a6c25118c')"></div>
+                <div class="project-info">
+                    <h3>Biznes Markaz Eksteryeri</h3>
+                    <p>Buxoro • 1200 kv.m</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 2. Before / After Slayderi -->
+    <div class="container" id="comparator">
+        <h2 class="section-title">Eskiz va Natija Solishtiruvi</h2>
+        <div class="ba-container">
+            <div class="ba-img" style="background-image: url('https://images.unsplash.com/photo-1512917774080-9991f1c4c750')"></div>
+            <div class="ba-img ba-after" id="baAfter" style="background-image: url('https://images.unsplash.com/photo-1600596542815-ffad4c1539a9')"></div>
+            <input type="range" min="0" max="100" value="50" class="ba-slider" oninput="slideCompare(this)">
+        </div>
+    </div>
+
+    <!-- 3. Narx Kalkulyatori -->
+    <div class="container" id="calculator">
+        <h2 class="section-title">Loyihaviy Narx Kalkulyatori</h2>
+        <div class="box-wrapper">
+            <div class="form-group">
+                <label>Umumiy Maydon (kv.m):</label>
+                <input type="number" id="area" value="100" oninput="calculatePrice()">
+            </div>
+            <div class="form-group">
+                <label>Loyiha Uslubi:</label>
+                <select id="style" onchange="calculatePrice()">
+                    <option value="20" data-name="Minimalizm">Minimalizm ($20/kv.m)</option>
+                    <option value="30" data-name="Klassika">Klassika ($30/kv.m)</option>
+                    <option value="40" data-name="Loft">Loft ($40/kv.m)</option>
+                </select>
+            </div>
+            <div class="calc-result" id="resultText">Taxminiy narx: $2,000</div>
+            <a href="#order" class="btn">Shu narx bo'yicha buyurtma berish</a>
+        </div>
+    </div>
+
+    <!-- 5. Telegram Botga Bog'langan Buyurtma Formasi -->
+    <div class="container" id="order">
+        <h2 class="section-title">Loyiha Buyurtma Qilish</h2>
+        <div class="box-wrapper">
+            <form id="telegramForm" onsubmit="sendToTelegram(event)">
+                <div class="form-group">
+                    <label>Ismingiz:</label>
+                    <input type="text" id="clientName" placeholder="Masalan: Sardor" required>
+                </div>
+                <div class="form-group">
+[15.11.2026 8:47] Dovud Akramjonov: <label>Telefon raqamingiz:</label>
+                    <input type="tel" id="clientPhone" placeholder="+998 90 123 45 67" required>
+                </div>
+                <div class="form-group">
+                    <label>Qo'shimcha izoh:</label>
+                    <textarea id="clientNote" rows="3" placeholder="Loyiha haqida qisqacha..."></textarea>
+                </div>
+                <button type="submit" class="btn">Telegram orqali yuborish</button>
+                <div id="statusMsg"></div>
+            </form>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 MINEDESIGN Studio. Barcha huquqlar himoyalangan.</p>
+    </footer>
+
+    <script>
+        // 1. Tema almashtirish
+        function toggleTheme() {
+            const body = document.body;
+            const currentTheme = body.getAttribute("data-theme");
+            body.setAttribute("data-theme", currentTheme === "dark" ? "light" : "dark");
+        }
+
+        // 2. Loyihalarni filterlash
+        function filterProjects(category, btnElement) {
+            const cards = document.querySelectorAll('.project-card');
+            const buttons = document.querySelectorAll('.filter-btn');
+
+            buttons.forEach(btn => btn.classList.remove('active'));
+            btnElement.classList.add('active');
+
+            cards.forEach(card => {
+                if (category === 'all' || card.getAttribute('data-category') === category) {
+                    card.style.display = 'block';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+
+        // 3. Before / After Slayder
+        function slideCompare(slider) {
+            document.getElementById('baAfter').style.width = slider.value + '%';
+        }
+
+        // 4. Kalkulyator
+        function calculatePrice() {
+            const area = document.getElementById('area').value || 0;
+            const pricePerSq = document.getElementById('style').value;
+            const total = area * pricePerSq;
+            document.getElementById('resultText').innerText = "Taxminiy narx: $" + total.toLocaleString();
+        }
+
+        // 5. Saytdagi buyurtma va kalkulyator natijasini Telegram botga yuborish
+        async function sendToTelegram(event) {
+            event.preventDefault();
+            
+            const BOT_TOKEN = "9200315907:AAEDG6jDZaORwJ7xYUuXG1mfgkEd8P-fRiM";
+            const ADMIN_ID = "9042445309";
+            
+            const name = document.getElementById('clientName').value;
+            const phone = document.getElementById('clientPhone').value;
+            const note = document.getElementById('clientNote').value || "Izoh yo'q";
+            
+            // Kalkulyatorda tanlangan qiymatlarni ham qo'shib yuboramiz
+            const area = document.getElementById('area').value;
+            const styleSelect = document.getElementById('style');
+            const styleName = styleSelect.options[styleSelect.selectedIndex].getAttribute('data-name');
+            const totalPrice = (area * styleSelect.value).toLocaleString();
+
+            const messageText = 🌐 SAYTDAN YANGI BUYURTMA!\n\n +
+                                👤 Ismi: ${name}\n +
+                                📞 Telefon: ${phone}\n +
+                                📐 Maydon: ${area} kv.m (${styleName})\n +
+                                💰 Hisoblangan narx: $${totalPrice}\n +
+                                📝 Izoh: ${note};
+
+            const statusMsg = document.getElementById('statusMsg');
+            statusMsg.style.color = "#c5a059";
+            statusMsg.innerText = "Yuborilmoqda...";
+
+            try {
+                const response = await fetch(https://api.telegram.org/bot${BOT_TOKEN}/sendMessage, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        chat_id: ADMIN_ID,
+                        text: messageText
+                    })
+                });
+[15.11.2026 8:47] Dovud Akramjonov: if (response.ok) {
+                    statusMsg.style.color = "#28a745";
+                    statusMsg.innerText = "✅ Buyurtmangiz muvaffaqiyatli yuborildi! Tez orada bog'lanamiz.";
+                    document.getElementById('telegramForm').reset();
+                } else {
+                    statusMsg.style.color = "#dc3545";
+                    statusMsg.innerText = "❌ Xatolik yuz berdi. Bot tokenini tekshiring.";
+                }
+            } catch (error) {
+                statusMsg.style.color = "#dc3545";
+                statusMsg.innerText = "❌ Internet bilan aloqa yo'q.";
+            }
+        }
+    </script>
+</body>
+</html>
