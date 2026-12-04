@@ -1,5 +1,5 @@
 /* MINEDESIGN service worker: lets the site open offline and install as an app. */
-const VERSION = "md-v2";
+const VERSION = "md-v3";
 const SHELL = [
   "./",
   "./index.html",

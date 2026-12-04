@@ -28,6 +28,13 @@
 <meta name="twitter:title" content="MINEDESIGN | Architecture Studio">
 <meta name="twitter:description" content="3D architecture, the interactive Umbrella House and a learning blog.">
 <meta name="twitter:image" content="https://dovudakramjonov4-cyber.github.io/minedesigm-site/og-image.jpg">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+ {"@type":"WebSite","name":"MINEDESIGN","url":"https://dovudakramjonov4-cyber.github.io/minedesigm-site/","inLanguage":["uz","ru","en"],"description":"3D architecture, the interactive Umbrella House and a learning blog."},
+ {"@type":"Organization","name":"MINEDESIGN","url":"https://dovudakramjonov4-cyber.github.io/minedesigm-site/","logo":"https://dovudakramjonov4-cyber.github.io/minedesigm-site/icons/icon-512.png","email":"dovudakramjonov4@gmail.com","telephone":"+998917246627","slogan":"Build · Design · Create"},
+ {"@type":"CreativeWork","name":"Umbrella House","url":"https://dovudakramjonov4-cyber.github.io/minedesigm-site/#house","image":"https://dovudakramjonov4-cyber.github.io/minedesigm-site/og-image.jpg","about":"A house concept with a roof that opens like an umbrella over a round glass pavilion."}
+]}
+</script>
 <link rel="preload" as="image" href="images/hero.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -563,6 +570,7 @@ input[type="email"]:focus, input[type="password"]:focus { outline: none; border-
 .pm-tags span { font-size: 12px; color: var(--gold); }
 .pm-foot { display: flex; justify-content: space-between; align-items: center; border-top: 1px solid var(--glass-line); padding-top: 16px; }
 .pm-foot .like { margin: 0; }
+.pm-foot { gap: 8px; flex-wrap: wrap; }
 .pm-nav { display: flex; gap: 8px; }
 .pm-nav button { width: 40px; height: 40px; border-radius: 12px; border: 1px solid var(--glass-line); background: rgba(255,255,255,.05); color: var(--text); cursor: pointer; }
 .pm-nav button:hover { border-color: var(--gold); color: var(--gold); }
@@ -930,6 +938,7 @@ input[type="email"]:focus, input[type="password"]:focus { outline: none; border-
       <div class="pm-tags" id="pmTags"></div>
       <div class="pm-foot">
         <button class="like" id="pmLike"><svg viewBox="0 0 24 24"><path d="M12 20.3 4.3 12.8a4.9 4.9 0 0 1 7.7-6 4.9 4.9 0 0 1 7.7 6z"/></svg><span></span></button>
+        <button class="like" id="pmShare" type="button"><svg viewBox="0 0 24 24"><path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7M16 6l-4-4-4 4M12 2v13"/></svg><span data-i18n="share"></span></button>
         <div class="pm-nav"><button id="pmPrev" aria-label="Previous">←</button><button id="pmNext" aria-label="Next">→</button></div>
       </div>
       <button class="pm-del" id="pmDel" hidden data-i18n="j_delete"></button>
@@ -1152,6 +1161,8 @@ window.MD = window.MD || {};
 
     contact_num: ["08 — GET IN TOUCH", "08 — BOG‘LANISH", "08 — СВЯЗАТЬСЯ"],
     nav_journey: ["BLOG", "BLOG", "БЛОГ"],
+    share: ["Share", "Ulashish", "Поделиться"],
+    copied: ["Link copied", "Havola nusxalandi", "Ссылка скопирована"],
     privacy: ["PRIVACY", "MAXFIYLIK", "КОНФИДЕНЦИАЛЬНОСТЬ"],
     inst_t: ["Install the MINEDESIGN app", "MINEDESIGN ilovasini o‘rnating", "Установите приложение MINEDESIGN"],
     inst_d: ["Opens from your home screen, works offline.", "Bosh ekrandan ochiladi, internetsiz ham ishlaydi.", "Открывается с главного экрана, работает офлайн."],
@@ -1577,6 +1588,15 @@ window.MD = window.MD || {};
     else { p.likes = (p.likes || 0) + 1; if (MD.likePost) MD.likePost(p.docId).catch(err => console.log("like", err)); }
     const lk = $("#pmLike"); lk.classList.add("on", "pop"); setTimeout(() => lk.classList.remove("pop"), 400);
     showPost(); renderJourney();
+  });
+  $("#pmShare").addEventListener("click", async () => {
+    const p = posts[pmIdx], url = location.origin + location.pathname + "#journey";
+    const text = "MINEDESIGN — " + postCap(p).slice(0, 120);
+    try {
+      if (navigator.share) { await navigator.share({ title: "MINEDESIGN", text, url }); return; }
+      await navigator.clipboard.writeText(text + "\n" + url);
+      const sp = $("#pmShare span"); sp.textContent = t("copied"); setTimeout(() => sp.textContent = t("share"), 1800);
+    } catch (e) {}
   });
   $("#pmDel").addEventListener("click", async () => {
     const p = posts[pmIdx];
